@@ -22,6 +22,11 @@ async function main() {
 				if (res.statusCode >= 400) return "warn"
 				return "info"
 			},
+			quietReqLogger: true,
+			quietResLogger: true,
+			customSuccessObject: (req, res, responseTime) => ({}),
+			customSuccessMessage: (req, res, responseTime) =>
+				`${req.method} [${res.statusCode}] ${req.originalUrl ?? req.url} ${responseTime}ms`,
 		}),
 	)
 	app.use(

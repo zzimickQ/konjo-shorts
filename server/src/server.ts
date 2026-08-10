@@ -1,23 +1,67 @@
-import express from "express";
+import { toNodeHandler } from "better-auth/node"
+import cors from "cors"
+import "dotenv/config"
+import express from "express"
+import { pinoHttp } from "pino-http"
+import { auth } from "./lib/auth"
+import { logger } from "./lib/logger"
 
-const port = process.env.PORT || 3000;
+const port = process.env.PORT || 3000
 
 async function main() {
-    const app = express();
-    
-    app.use(express.json());
+	const app = express()
 
+	app.use(
+		pinoHttp({
+			logger,
+			autoLogging: {
+				ignore: (req) => req.url === "/api/auth/ok",
+			},
+			customLogLevel: (req, res, err) => {
+				if (err || res.statusCode >= 500) return "error"
+				if (res.statusCode >= 400) return "warn"
+				return "info"
+			},
+		}),
+	)
+	app.use(
+		cors({
+			origin: process.env.TRUSTED_ORIGINS!.split(","),
+			methods: ["GET", "POST", "PUT", "DELETE"],
+			credentials: true,
+		}),
+	)
 
-    app.listen(port, () => {
-        console.log(`Server is running on port ${port}...`);
-    });
+	// Mount Better Auth at /api/auth/*
+	app.all("/api/auth/*splat", toNodeHandler(auth))
+
+	app.use(express.json())
+
+	// Simulate network latency in development only.
+	if (process.env.NODE_ENV === "development") {
+		app.use((_req, _res, next) => {
+			setTimeout(() => next(), 500)
+		})
+	}
+
+	// Sample protected route backed by the Better Auth session.
+	app.get("/api/session", async (req, res) => {
+		const session = await auth.api.getSession({
+			headers: req.headers,
+		})
+		res.json(session)
+	})
+
+	app.listen(port, () => {
+		logger.info(`Server is running on port ${port}...`)
+	})
 }
 
-
-
-main().then(() => {
-    console.log(`Server started successfully.`);
-}).catch((error) => {
-    console.error("Error starting the server:", error);
-    process.exit(1);
-});
+main()
+	.then(() => {
+		logger.info(`Server started successfully.`)
+	})
+	.catch((error) => {
+		logger.error(error, "Error starting the server:")
+		process.exit(1)
+	})

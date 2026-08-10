@@ -1,15 +1,15 @@
 version: "3.8"
 
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: konojo-postgres-db
-    restart: always
-    environment:
-      POSTGRES_USER: konjo
-      POSTGRES_PASSWORD: abcd
-      POSTGRES_DB: konjo
-    ports:
-      - "5432:5432"
-    volumes:
-      - ./postgres_data:/var/lib/postgresql/data
+    postgres:
+        image: postgres:16-alpine
+        container_name: konojo-postgres-db
+        restart: always
+        environment:
+            POSTGRES_USER: konobyos
+            POSTGRES_PASSWORD: abcd
+            POSTGRES_DB: konobyos
+        ports:
+            - "5432:5432"
+        volumes:
+            - ./postgres_data:/var/lib/postgresql/data

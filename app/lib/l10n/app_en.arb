@@ -1,0 +1,42 @@
+{
+  "@@locale": "en",
+  "appTitle": "Konjo Shorts",
+  "loginTitle": "Sign in",
+  "loginSubtitle": "Welcome back",
+  "signUpTitle": "Create account",
+  "signUpSubtitle": "Join Konjo Shorts",
+  "emailLabel": "Email",
+  "emailHint": "you@example.com",
+  "passwordLabel": "Password",
+  "passwordHint": "At least 8 characters",
+  "nameLabel": "Name",
+  "nameHint": "Your display name",
+  "signIn": "Sign in",
+  "signUp": "Sign up",
+  "signInWithEmail": "Sign in with email",
+  "goToSignUp": "Don't have an account? Sign up",
+  "goToSignIn": "Already have an account? Sign in",
+  "signingIn": "Signing in...",
+  "signingUp": "Creating account...",
+  "homeTitle": "Home",
+  "homeWelcome": "Welcome, {name}",
+  "@homeWelcome": {
+    "description": "Home greeting with the signed-in user's name",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Demo User"
+      }
+    }
+  },
+  "signOut": "Sign out",
+  "signingOut": "Signing out...",
+  "errorInvalidCredentials": "Invalid email or password.",
+  "errorEmailInUse": "An account with this email already exists.",
+  "errorWeakPassword": "Password must be at least 8 characters.",
+  "errorNetwork": "Could not reach the server. Check your connection.",
+  "errorUnexpected": "Something went wrong. Please try again.",
+  "emailRequired": "Please enter your email.",
+  "passwordRequired": "Please enter your password.",
+  "nameRequired": "Please enter your name."
+}

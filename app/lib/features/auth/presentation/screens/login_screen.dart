@@ -80,6 +80,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 32),
                           TextFormField(
+                            key: const ValueKey('email_field'),
                             controller: _emailController,
                             decoration: InputDecoration(
                               labelText: l10n.emailLabel,
@@ -100,6 +101,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 16),
                           TextFormField(
+                            key: const ValueKey('password_field'),
                             controller: _passwordController,
                             decoration: InputDecoration(
                               labelText: l10n.passwordLabel,
@@ -119,6 +121,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 24),
                           FilledButton(
+                            key: const ValueKey('sign_in_button'),
                             onPressed: isLoading ? null : _onSubmit,
                             child: isLoading
                                 ? const SizedBox(

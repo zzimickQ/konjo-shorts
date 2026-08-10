@@ -3,8 +3,10 @@ import cors from "cors"
 import "dotenv/config"
 import express from "express"
 import { pinoHttp } from "pino-http"
+import path from "node:path"
 import { auth } from "./lib/auth"
 import { logger } from "./lib/logger"
+import movies from "./routes/movies"
 
 const port = process.env.PORT || 3000
 
@@ -40,6 +42,22 @@ async function main() {
 	// Mount Better Auth at /api/auth/*
 	app.all("/api/auth/*splat", toNodeHandler(auth))
 
+	// Serve generated HLS streams + poster art. Mounted before the dev latency
+	// middleware so video segments are not artificially delayed.
+	app.use(
+		"/media",
+		express.static(path.resolve(import.meta.dirname, "../media"), {
+			setHeaders: (res, filePath) => {
+				if (filePath.endsWith(".m3u8")) {
+					res.setHeader("Content-Type", "application/vnd.apple.mpegurl")
+					res.setHeader("Cache-Control", "no-store")
+				} else if (filePath.endsWith(".ts")) {
+					res.setHeader("Content-Type", "video/mp2t")
+				}
+			},
+		}),
+	)
+
 	app.use(express.json())
 
 	// Simulate network latency in development only.
@@ -56,6 +74,8 @@ async function main() {
 		})
 		res.json(session)
 	})
+
+	app.use("/api/movies", movies)
 
 	app.listen(port, () => {
 		logger.info(`Server is running on port ${port}...`)

@@ -20,6 +20,9 @@ prisma/*.db-shm
 
 postgres_data/
 
+# Generated sample HLS media + poster art (run `pnpm media:generate`)
+media/
+
 # ignore generated Prisma client files
 # recommended by prisma
 prisma/prisma

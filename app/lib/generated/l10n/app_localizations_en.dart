@@ -100,4 +100,75 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nameRequired => 'Please enter your name.';
+
+  @override
+  String get catalogFeatured => 'Featured';
+
+  @override
+  String get catalogAllShorts => 'All Shorts';
+
+  @override
+  String get catalogError => 'Could not load the catalog.';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String genreYear(String genre, int year) {
+    return '$genre • $year';
+  }
+
+  @override
+  String get episodesLabel => 'Episodes';
+
+  @override
+  String episodesCount(int count) {
+    return '$count episodes';
+  }
+
+  @override
+  String get watchNow => 'Watch now';
+
+  @override
+  String episodeNumber(int number) {
+    return 'Ep. $number';
+  }
+
+  @override
+  String get freeEpisode => 'Free';
+
+  @override
+  String get lockedEpisode => 'Locked';
+
+  @override
+  String get playerTitle => 'Now playing';
+
+  @override
+  String get playerLoadError => 'Could not start playback.';
+
+  @override
+  String paywallTitle(String title) {
+    return 'Unlock $title';
+  }
+
+  @override
+  String get paywallTagline => 'Full series access';
+
+  @override
+  String get paywallDescription =>
+      'The first episode is on the house. Unlock every episode of this short — forever.';
+
+  @override
+  String paywallButton(String price) {
+    return 'Unlock all episodes for $price';
+  }
+
+  @override
+  String get paywallError => 'The purchase could not be completed.';
+
+  @override
+  String get paywallUnlocked => 'Enjoy the rest of the series';
+
+  @override
+  String get purchasedBadge => 'Owned';
 }

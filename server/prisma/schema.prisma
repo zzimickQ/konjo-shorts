@@ -13,15 +13,16 @@ datasource db {
 }
 
 model User {
-  id            String    @id
+  id            String     @id
   name          String
   email         String
-  emailVerified Boolean   @default(false)
+  emailVerified Boolean    @default(false)
   image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
   sessions      Session[]
   accounts      Account[]
+  purchases     Purchase[]
 
   @@unique([email])
   @@map("user")
@@ -73,4 +74,60 @@ model Verification {
 
   @@index([identifier])
   @@map("verification")
+}
+
+model Movie {
+  id           String    @id @default(cuid())
+  title        String
+  tagline      String?
+  description  String
+  genre        String
+  year         Int
+  rating       Float     @default(0)
+  duration     Int       @default(0)
+  price        Int       @default(499)
+  posterUrl    String
+  backdropUrl  String?
+  featured     Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  episodes     Episode[]
+  purchases    Purchase[]
+
+  @@index([featured])
+  @@map("movie")
+}
+
+model Episode {
+  id            String  @id @default(cuid())
+  movieId       String
+  movie         Movie   @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  number        Int
+  title         String
+  description   String?
+  duration      Int     @default(0)
+  hlsUrl        String
+  thumbnailUrl  String?
+  isFree        Boolean @default(false)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@unique([movieId, number])
+  @@index([movieId])
+  @@map("episode")
+}
+
+model Purchase {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  movieId   String
+  movie     Movie    @relation(fields: [movieId], references: [id], onDelete: Cascade)
+  amount    Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, movieId])
+  @@index([userId])
+  @@index([movieId])
+  @@map("purchase")
 }

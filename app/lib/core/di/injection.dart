@@ -4,6 +4,9 @@ import 'package:get_it/get_it.dart';
 import '../../app_router.dart';
 import '../../features/auth/data/repositories/auth_repository.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../../features/catalog/data/repositories/movie_repository.dart';
+import '../../features/catalog/presentation/bloc/catalog_cubit.dart';
+import '../../features/catalog/presentation/bloc/movie_detail_cubit.dart';
 import '../network/dio_client.dart';
 import '../network/token_storage.dart';
 
@@ -20,8 +23,20 @@ Future<void> configureDependencies() async {
     () => AuthRepository(getIt<Dio>(), getIt<TokenStorage>()),
   );
 
+  getIt.registerLazySingleton<MovieRepository>(
+    () => MovieRepository(getIt<Dio>()),
+  );
+
   getIt.registerLazySingleton<AuthBloc>(
     () => AuthBloc(getIt<AuthRepository>()),
+  );
+
+  getIt.registerLazySingleton<CatalogCubit>(
+    () => CatalogCubit(getIt<MovieRepository>()),
+  );
+
+  getIt.registerFactory<MovieDetailCubit>(
+    () => MovieDetailCubit(getIt<MovieRepository>()),
   );
 
   getIt.registerLazySingleton<AppRouter>(

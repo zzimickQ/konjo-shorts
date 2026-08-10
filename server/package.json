@@ -17,6 +17,8 @@
 		"prisma:reset": "prisma migrate reset",
 		"auth:migrate": "auth migrate",
 		"auth:generate": "auth generate",
+		"seed": "tsx src/seed.ts",
+		"media:generate": "bash scripts/generate-media.sh",
 		"start:prod": "node dist/server.js",
 		"tsx": "tsx",
 		"test": "vitest run",

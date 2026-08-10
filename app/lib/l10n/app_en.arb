@@ -38,5 +38,52 @@
   "errorUnexpected": "Something went wrong. Please try again.",
   "emailRequired": "Please enter your email.",
   "passwordRequired": "Please enter your password.",
-  "nameRequired": "Please enter your name."
+  "nameRequired": "Please enter your name.",
+
+  "catalogFeatured": "Featured",
+  "catalogAllShorts": "All Shorts",
+  "catalogError": "Could not load the catalog.",
+  "retry": "Retry",
+  "genreYear": "{genre} • {year}",
+  "@genreYear": {
+    "placeholders": {
+      "genre": {"type": "String"},
+      "year": {"type": "int"}
+    }
+  },
+  "episodesLabel": "Episodes",
+  "episodesCount": "{count} episodes",
+  "@episodesCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "watchNow": "Watch now",
+  "episodeNumber": "Ep. {number}",
+  "@episodeNumber": {
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "freeEpisode": "Free",
+  "lockedEpisode": "Locked",
+  "playerTitle": "Now playing",
+  "playerLoadError": "Could not start playback.",
+  "paywallTitle": "Unlock {title}",
+  "@paywallTitle": {
+    "placeholders": {
+      "title": {"type": "String"}
+    }
+  },
+  "paywallTagline": "Full series access",
+  "paywallDescription": "The first episode is on the house. Unlock every episode of this short — forever.",
+  "paywallButton": "Unlock all episodes for {price}",
+  "@paywallButton": {
+    "placeholders": {
+      "price": {"type": "String"}
+    }
+  },
+  "paywallError": "The purchase could not be completed.",
+  "paywallUnlocked": "Enjoy the rest of the series",
+  "purchasedBadge": "Owned"
 }

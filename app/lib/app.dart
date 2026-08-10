@@ -4,7 +4,9 @@ import 'package:konjo_shorts/generated/l10n/app_localizations.dart';
 
 import 'app_router.dart';
 import 'core/di/injection.dart';
+import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
+import 'features/catalog/presentation/bloc/catalog_cubit.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -14,12 +16,12 @@ class App extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider<AuthBloc>(create: (_) => getIt<AuthBloc>()),
+        BlocProvider<CatalogCubit>(create: (_) => getIt<CatalogCubit>()),
       ],
       child: MaterialApp.router(
         title: 'Konjo Shorts',
-        theme: ThemeData(
-          colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        ),
+        theme: AppTheme.dark,
+        darkTheme: AppTheme.dark,
         locale: const Locale('en'),
         supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: AppLocalizations.localizationsDelegates,

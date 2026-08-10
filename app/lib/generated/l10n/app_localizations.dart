@@ -273,6 +273,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please enter your name.'**
   String get nameRequired;
+
+  /// No description provided for @catalogFeatured.
+  ///
+  /// In en, this message translates to:
+  /// **'Featured'**
+  String get catalogFeatured;
+
+  /// No description provided for @catalogAllShorts.
+  ///
+  /// In en, this message translates to:
+  /// **'All Shorts'**
+  String get catalogAllShorts;
+
+  /// No description provided for @catalogError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the catalog.'**
+  String get catalogError;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @genreYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{genre} • {year}'**
+  String genreYear(String genre, int year);
+
+  /// No description provided for @episodesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Episodes'**
+  String get episodesLabel;
+
+  /// No description provided for @episodesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} episodes'**
+  String episodesCount(int count);
+
+  /// No description provided for @watchNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch now'**
+  String get watchNow;
+
+  /// No description provided for @episodeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Ep. {number}'**
+  String episodeNumber(int number);
+
+  /// No description provided for @freeEpisode.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get freeEpisode;
+
+  /// No description provided for @lockedEpisode.
+  ///
+  /// In en, this message translates to:
+  /// **'Locked'**
+  String get lockedEpisode;
+
+  /// No description provided for @playerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Now playing'**
+  String get playerTitle;
+
+  /// No description provided for @playerLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start playback.'**
+  String get playerLoadError;
+
+  /// No description provided for @paywallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock {title}'**
+  String paywallTitle(String title);
+
+  /// No description provided for @paywallTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Full series access'**
+  String get paywallTagline;
+
+  /// No description provided for @paywallDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The first episode is on the house. Unlock every episode of this short — forever.'**
+  String get paywallDescription;
+
+  /// No description provided for @paywallButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock all episodes for {price}'**
+  String paywallButton(String price);
+
+  /// No description provided for @paywallError.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase could not be completed.'**
+  String get paywallError;
+
+  /// No description provided for @paywallUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoy the rest of the series'**
+  String get paywallUnlocked;
+
+  /// No description provided for @purchasedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Owned'**
+  String get purchasedBadge;
 }
 
 class _AppLocalizationsDelegate

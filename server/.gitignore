@@ -1,0 +1,33 @@
+node_modules/
+dist/
+
+# Flutter web build — copied into the Docker image by the deploy workflow
+web/
+
+.env
+*.log
+.DS_Store
+
+# Prisma local SQLite files
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+prisma/*.db
+prisma/*.db-journal
+prisma/*.db-wal
+prisma/*.db-shm
+
+postgres_data/
+
+# ignore generated Prisma client files
+# recommended by prisma
+prisma/prisma
+
+uploads
+*adminsdk.json
+
+# Domain / SSL (certbot webroot — host-specific)
+certbot-www/
+
+/src/generated/prisma

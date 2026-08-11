@@ -1,2 +1,4 @@
 # Generated sample media + source videos (server keeps these local-only)
 server/media/
+
+.DS_Store

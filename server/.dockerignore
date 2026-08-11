@@ -1,0 +1,22 @@
+node_modules/
+dist/
+media/
+postgres_data/
+web/
+
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Regenerated during the Docker build by `pnpm build` (prisma generate)
+src/generated/
+
+.agents/
+.vscode/
+skills-lock.json
+*.db
+*.db-journal
+*.db-wal
+*.db-shm

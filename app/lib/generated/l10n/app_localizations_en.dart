@@ -248,4 +248,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get playerPlaybackSpeed => 'Playback Speed';
+
+  @override
+  String get tabExplore => 'Explore';
+
+  @override
+  String get tabForYou => 'For You';
+
+  @override
+  String get tabMyList => 'My List';
+
+  @override
+  String get comingSoon => 'Coming soon';
 }

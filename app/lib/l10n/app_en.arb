@@ -113,5 +113,10 @@
   "languageEnglish": "English",
   "languageAmharic": "አማርኛ",
 
-  "playerPlaybackSpeed": "Playback Speed"
+  "playerPlaybackSpeed": "Playback Speed",
+
+  "tabExplore": "Explore",
+  "tabForYou": "For You",
+  "tabMyList": "My List",
+  "comingSoon": "Coming soon"
 }

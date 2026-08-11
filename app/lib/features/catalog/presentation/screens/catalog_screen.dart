@@ -64,14 +64,7 @@ class _CatalogView extends StatelessWidget {
           pinned: true,
           backgroundColor: AppColors.background,
           title: _BrandTitle(),
-          actions: [
-            IconButton(
-              key: const ValueKey('profile_button'),
-              tooltip: l10n.profileTitle,
-              onPressed: () => context.push('/profile'),
-              icon: const Icon(Icons.person_outline_rounded),
-            ),
-          ],
+          actions: [],
         ),
         if (featured.isNotEmpty) ...[
           SliverToBoxAdapter(child: _FeaturedHeader(l10n: l10n)),

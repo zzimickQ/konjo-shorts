@@ -547,6 +547,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Playback Speed'**
   String get playerPlaybackSpeed;
+
+  /// No description provided for @tabExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get tabExplore;
+
+  /// No description provided for @tabForYou.
+  ///
+  /// In en, this message translates to:
+  /// **'For You'**
+  String get tabForYou;
+
+  /// No description provided for @tabMyList.
+  ///
+  /// In en, this message translates to:
+  /// **'My List'**
+  String get tabMyList;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoon;
 }
 
 class _AppLocalizationsDelegate

@@ -245,4 +245,16 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get playerPlaybackSpeed => 'የመልቀቂያ ፍጥነት';
+
+  @override
+  String get tabExplore => 'ያስሱ';
+
+  @override
+  String get tabForYou => 'ለእርስዎ';
+
+  @override
+  String get tabMyList => 'ዝርዝሬ';
+
+  @override
+  String get comingSoon => 'በቅርቡ';
 }

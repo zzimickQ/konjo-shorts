@@ -74,5 +74,11 @@
   "settingsLanguageSubtitle": "የምትመርጠውን ቋንቋ ምረጥ",
   "languageEnglish": "እንግሊዝኛ",
   "languageAmharic": "አማርኛ",
-  "playerPlaybackSpeed": "የመልቀቂያ ፍጥነት"
+
+  "playerPlaybackSpeed": "የመልቀቂያ ፍጥነት",
+
+  "tabExplore": "ያስሱ",
+  "tabForYou": "ለእርስዎ",
+  "tabMyList": "ዝርዝሬ",
+  "comingSoon": "በቅርቡ"
 }

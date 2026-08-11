@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/di/injection.dart';
+import 'core/widgets/main_shell.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/auth/presentation/bloc/auth_state.dart';
 import 'features/auth/presentation/bloc/profile_cubit.dart';
@@ -16,7 +17,9 @@ import 'features/auth/presentation/screens/splash_screen.dart';
 import 'features/auth/presentation/screens/update_profile_screen.dart';
 import 'features/catalog/data/models/movie.dart';
 import 'features/catalog/presentation/screens/catalog_screen.dart';
+import 'features/catalog/presentation/screens/for_you_screen.dart';
 import 'features/catalog/presentation/screens/movie_detail_screen.dart';
+import 'features/catalog/presentation/screens/my_list_screen.dart';
 import 'features/catalog/presentation/screens/paywall_screen.dart';
 import 'features/catalog/presentation/screens/player_screen.dart';
 
@@ -51,16 +54,46 @@ class AppRouter {
         path: '/sign-up',
         builder: (context, state) => const SignUpScreen(),
       ),
-      GoRoute(
-        path: '/home',
-        builder: (context, state) => const CatalogScreen(),
-      ),
-      GoRoute(
-        path: '/profile',
-        builder: (context, state) => BlocProvider<ProfileCubit>(
-          create: (_) => getIt<ProfileCubit>(),
-          child: const ProfileScreen(),
-        ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) =>
+            MainShell(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/explore',
+                builder: (context, state) => const CatalogScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/for-you',
+                builder: (context, state) => const ForYouScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/my-list',
+                builder: (context, state) => const MyListScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/profile',
+                builder: (context, state) => BlocProvider<ProfileCubit>(
+                  create: (_) => getIt<ProfileCubit>(),
+                  child: const ProfileScreen(),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
       GoRoute(
         path: '/profile/edit',
@@ -105,7 +138,7 @@ class AppRouter {
       AuthInitial() ||
       AuthLoading() => location == '/splash' ? null : '/splash',
       AuthAuthenticated() =>
-        (isAuthRoute || location == '/splash') ? '/home' : null,
+        (isAuthRoute || location == '/splash') ? '/explore' : null,
       AuthUnauthenticated() => isAuthRoute ? null : '/login',
       AuthError() => isAuthRoute ? null : '/login',
     };

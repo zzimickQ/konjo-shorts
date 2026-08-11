@@ -1,7 +1,6 @@
 import 'package:dio/dio.dart';
 
 import '../config/app_config.dart';
-import 'logging_interceptor.dart';
 import 'token_storage.dart';
 
 /// Attaches the stored bearer token to every request and persists the
@@ -46,6 +45,6 @@ Dio buildDio(TokenStorage tokenStorage) {
     ),
   );
   dio.interceptors.add(AuthInterceptor(tokenStorage));
-  dio.interceptors.add(LoggingInterceptor());
+  // dio.interceptors.add(LoggingInterceptor());
   return dio;
 }

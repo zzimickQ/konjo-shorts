@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:konjo_shorts/core/theme/app_theme.dart';
+import 'package:konjo_shorts/core/widgets/language_picker_card.dart';
 import 'package:konjo_shorts/generated/l10n/app_localizations.dart';
 
 import '../bloc/auth_bloc.dart';
@@ -51,6 +52,8 @@ class ProfileScreen extends StatelessWidget {
                 iconColor: AppColors.gold,
                 onTap: () => context.push('/profile/change-password'),
               ),
+              const SizedBox(height: 12),
+              const LanguagePickerCard(),
               const SizedBox(height: 24),
               OutlinedButton.icon(
                 key: const ValueKey('settings_sign_out_button'),

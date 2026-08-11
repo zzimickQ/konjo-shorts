@@ -233,4 +233,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profileSigningOut => 'Signing out...';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSubtitle => 'Choose your preferred language';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
+  String get languageAmharic => 'አማርኛ';
+
+  @override
+  String get playerPlaybackSpeed => 'Playback Speed';
 }

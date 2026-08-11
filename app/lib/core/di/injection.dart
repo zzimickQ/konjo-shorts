@@ -8,6 +8,8 @@ import '../../features/auth/presentation/bloc/profile_cubit.dart';
 import '../../features/catalog/data/repositories/movie_repository.dart';
 import '../../features/catalog/presentation/bloc/catalog_cubit.dart';
 import '../../features/catalog/presentation/bloc/movie_detail_cubit.dart';
+import '../locale/locale_cubit.dart';
+import '../locale/locale_storage.dart';
 import '../network/dio_client.dart';
 import '../network/token_storage.dart';
 
@@ -15,6 +17,12 @@ final getIt = GetIt.instance;
 
 Future<void> configureDependencies() async {
   getIt.registerLazySingleton<TokenStorage>(TokenStorage.new);
+
+  getIt.registerLazySingleton<LocaleStorage>(LocaleStorage.new);
+
+  getIt.registerLazySingleton<LocaleCubit>(
+    () => LocaleCubit(getIt<LocaleStorage>()),
+  );
 
   getIt.registerLazySingleton<Dio>(
     () => buildDio(getIt<TokenStorage>()),

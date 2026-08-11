@@ -252,9 +252,9 @@ class _Header extends StatelessWidget {
               label: l10n.episodesCount(movie.episodeCount),
             ),
             if (movie.purchased)
-              const _MetaChip(
+              _MetaChip(
                 icon: Icons.check_circle_rounded,
-                label: 'Owned',
+                label: l10n.purchasedBadge,
                 color: AppColors.gold,
               ),
           ],

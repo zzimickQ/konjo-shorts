@@ -106,5 +106,12 @@
   "profilePasswordMismatch": "Passwords do not match",
   "profileWrongPassword": "Current password is incorrect.",
   "profileSignOut": "Sign out",
-  "profileSigningOut": "Signing out..."
+  "profileSigningOut": "Signing out...",
+
+  "settingsLanguage": "Language",
+  "settingsLanguageSubtitle": "Choose your preferred language",
+  "languageEnglish": "English",
+  "languageAmharic": "አማርኛ",
+
+  "playerPlaybackSpeed": "Playback Speed"
 }

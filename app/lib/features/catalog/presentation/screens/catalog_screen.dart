@@ -67,7 +67,7 @@ class _CatalogView extends StatelessWidget {
           actions: [
             IconButton(
               key: const ValueKey('profile_button'),
-              tooltip: 'Profile',
+              tooltip: l10n.profileTitle,
               onPressed: () => context.push('/profile'),
               icon: const Icon(Icons.person_outline_rounded),
             ),

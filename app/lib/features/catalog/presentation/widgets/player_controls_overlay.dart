@@ -4,6 +4,7 @@ import 'package:better_native_video_player/better_native_video_player.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:konjo_shorts/core/theme/app_theme.dart';
+import 'package:konjo_shorts/generated/l10n/app_localizations.dart';
 
 import '../../data/models/episode.dart';
 import '../../data/models/movie.dart';
@@ -463,15 +464,16 @@ class _PlayerControlsOverlayState extends State<PlayerControlsOverlay> {
       ),
       useRootNavigator: false,
       builder: (context) {
+        final l10n = AppLocalizations.of(context)!;
         return SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Padding(
-                padding: EdgeInsets.all(16),
+              Padding(
+                padding: const EdgeInsets.all(16),
                 child: Text(
-                  'Playback Speed',
-                  style: TextStyle(
+                  l10n.playerPlaybackSpeed,
+                  style: const TextStyle(
                     color: Colors.white,
                     fontSize: 16,
                     fontWeight: FontWeight.w700,

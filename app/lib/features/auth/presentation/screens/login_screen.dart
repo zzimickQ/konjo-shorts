@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:konjo_shorts/core/widgets/app_logo_text.dart';
+import 'package:konjo_shorts/core/widgets/language_picker_card.dart';
 import 'package:konjo_shorts/generated/gen/assets.gen.dart';
 import 'package:konjo_shorts/generated/l10n/app_localizations.dart';
 
@@ -133,6 +134,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                 : () => context.go('/sign-up'),
                             child: Text(l10n.goToSignUp),
                           ),
+                          const SizedBox(height: 24),
+                          const LanguagePickerCard(),
                         ],
                       ),
                     ),

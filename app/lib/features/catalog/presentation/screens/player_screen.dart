@@ -44,7 +44,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
       showNativeControls: false,
       mediaInfo: NativeVideoPlayerMediaInfo(
         title: args.episode.title,
-        subtitle: '${args.movie.title} — Ep ${args.episode.number}',
+        subtitle: '${args.movie.title} — ${args.episode.number}',
         artworkUrl: args.movie.backdropUrl != null
             ? MovieRepository.absoluteMediaUrl(args.movie.backdropUrl!)
             : null,

@@ -18,7 +18,7 @@
 		"auth:migrate": "auth migrate",
 		"auth:generate": "auth generate",
 		"seed": "tsx src/seed.ts",
-		"media:generate": "bash scripts/generate-media.sh",
+		"media:generate": "tsx src/generate-media.ts",
 		"start:prod": "node dist/server.js",
 		"tsx": "tsx",
 		"test": "vitest run",

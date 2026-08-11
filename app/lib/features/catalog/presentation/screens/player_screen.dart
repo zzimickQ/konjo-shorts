@@ -102,8 +102,11 @@ class _PlayerScreenState extends State<PlayerScreen> {
             ),
           if (_failed)
             const Center(
-              child: Icon(Icons.error_outline_rounded,
-                  color: AppColors.red, size: 48),
+              child: Icon(
+                Icons.error_outline_rounded,
+                color: AppColors.red,
+                size: 48,
+              ),
             ),
           Positioned(
             top: 0,
@@ -122,14 +125,17 @@ class _PlayerScreenState extends State<PlayerScreen> {
               ),
               padding: EdgeInsets.only(
                 top: MediaQuery.of(context).padding.top,
+                left: MediaQuery.of(context).padding.left,
                 bottom: 12,
               ),
               child: Row(
                 children: [
                   IconButton(
                     onPressed: () => context.pop(),
-                    icon: const Icon(Icons.arrow_back_rounded,
-                        color: Colors.white),
+                    icon: const Icon(
+                      Icons.arrow_back_rounded,
+                      color: Colors.white,
+                    ),
                   ),
                   Expanded(
                     child: Column(

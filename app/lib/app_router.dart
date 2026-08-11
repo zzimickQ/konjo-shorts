@@ -1,13 +1,19 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import 'core/di/injection.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
 import 'features/auth/presentation/bloc/auth_state.dart';
+import 'features/auth/presentation/bloc/profile_cubit.dart';
+import 'features/auth/presentation/screens/change_password_screen.dart';
 import 'features/auth/presentation/screens/login_screen.dart';
+import 'features/auth/presentation/screens/profile_screen.dart';
 import 'features/auth/presentation/screens/sign_up_screen.dart';
 import 'features/auth/presentation/screens/splash_screen.dart';
+import 'features/auth/presentation/screens/update_profile_screen.dart';
 import 'features/catalog/data/models/movie.dart';
 import 'features/catalog/presentation/screens/catalog_screen.dart';
 import 'features/catalog/presentation/screens/movie_detail_screen.dart';
@@ -48,6 +54,27 @@ class AppRouter {
       GoRoute(
         path: '/home',
         builder: (context, state) => const CatalogScreen(),
+      ),
+      GoRoute(
+        path: '/profile',
+        builder: (context, state) => BlocProvider<ProfileCubit>(
+          create: (_) => getIt<ProfileCubit>(),
+          child: const ProfileScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/profile/edit',
+        builder: (context, state) => BlocProvider<ProfileCubit>(
+          create: (_) => getIt<ProfileCubit>(),
+          child: const UpdateProfileScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/profile/change-password',
+        builder: (context, state) => BlocProvider<ProfileCubit>(
+          create: (_) => getIt<ProfileCubit>(),
+          child: const ChangePasswordScreen(),
+        ),
       ),
       GoRoute(
         path: '/movie/:id',

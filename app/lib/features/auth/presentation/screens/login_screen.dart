@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:konjo_shorts/core/widgets/app_logo_text.dart';
+import 'package:konjo_shorts/generated/gen/assets.gen.dart';
 import 'package:konjo_shorts/generated/l10n/app_localizations.dart';
 
 import '../bloc/auth_bloc.dart';
@@ -32,11 +34,11 @@ class _LoginScreenState extends State<LoginScreen> {
       return;
     }
     context.read<AuthBloc>().add(
-          SignInRequested(
-            email: _emailController.text.trim(),
-            password: _passwordController.text,
-          ),
-        );
+      SignInRequested(
+        email: _emailController.text.trim(),
+        password: _passwordController.text,
+      ),
+    );
   }
 
   @override
@@ -67,17 +69,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Text(
-                            l10n.loginTitle,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.headlineMedium,
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            l10n.loginSubtitle,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.bodyLarge,
-                          ),
+                          Assets.images.konjoLogo.image(width: 80, height: 80),
+                          Center(child: AppLogoText()),
                           const SizedBox(height: 32),
                           TextFormField(
                             key: const ValueKey('email_field'),

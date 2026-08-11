@@ -13,6 +13,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<SignInRequested>(_onSignIn);
     on<SignUpRequested>(_onSignUp);
     on<SignOutRequested>(_onSignOut);
+    on<AuthSessionUpdated>(_onSessionUpdated);
   }
 
   Future<void> _onStarted(AuthStarted event, Emitter<AuthState> emit) async {
@@ -69,6 +70,12 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     } catch (_) {
       // Signing out should still clear the local session.
       emit(const AuthUnauthenticated());
+    }
+  }
+
+  void _onSessionUpdated(AuthSessionUpdated event, Emitter<AuthState> emit) {
+    if (state is AuthAuthenticated) {
+      emit(AuthAuthenticated(event.user));
     }
   }
 

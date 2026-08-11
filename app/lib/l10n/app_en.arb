@@ -85,5 +85,26 @@
   },
   "paywallError": "The purchase could not be completed.",
   "paywallUnlocked": "Enjoy the rest of the series",
-  "purchasedBadge": "Owned"
+  "purchasedBadge": "Owned",
+
+  "profileTitle": "Profile",
+  "profileDisplayName": "Display name",
+  "profileDisplayNameSubtitle": "Update your display name",
+  "profileDisplayNameHint": "This is how you appear across Konjo Shorts.",
+  "profileUpdateButton": "Update profile",
+  "profileUpdated": "Profile updated",
+  "profileUpdateError": "Could not update your profile.",
+  "profileChangePasswordTitle": "Change password",
+  "profileChangePasswordSubtitle": "Keep your account secure",
+  "profileChangePasswordHint": "You will be signed out on other devices.",
+  "profileCurrentPassword": "Current password",
+  "profileNewPassword": "New password",
+  "profileConfirmPassword": "Confirm new password",
+  "profileChangePasswordButton": "Change password",
+  "profilePasswordChanged": "Password changed",
+  "profilePasswordError": "Could not change your password.",
+  "profilePasswordMismatch": "Passwords do not match",
+  "profileWrongPassword": "Current password is incorrect.",
+  "profileSignOut": "Sign out",
+  "profileSigningOut": "Signing out..."
 }

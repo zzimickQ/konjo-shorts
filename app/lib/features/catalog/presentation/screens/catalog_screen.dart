@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:konjo_shorts/core/theme/app_theme.dart';
+import 'package:konjo_shorts/core/widgets/app_logo_text.dart';
+import 'package:konjo_shorts/generated/gen/assets.gen.dart';
 import 'package:konjo_shorts/generated/l10n/app_localizations.dart';
 
 import '../../data/models/movie.dart';
@@ -32,9 +34,11 @@ class _CatalogScreenState extends State<CatalogScreen> {
         builder: (context, state) {
           return switch (state) {
             CatalogLoading() => const _LoadingView(),
-            CatalogError() => _ErrorView(onRetry: () {
+            CatalogError() => _ErrorView(
+              onRetry: () {
                 context.read<CatalogCubit>().load();
-              }),
+              },
+            ),
             CatalogLoaded(:final movies) => _CatalogView(movies: movies),
             CatalogInitial() => const SizedBox.shrink(),
           };
@@ -59,7 +63,15 @@ class _CatalogView extends StatelessWidget {
         SliverAppBar(
           pinned: true,
           backgroundColor: AppColors.background,
-          title: _BrandTitle(l10n: l10n),
+          title: _BrandTitle(),
+          actions: [
+            IconButton(
+              key: const ValueKey('profile_button'),
+              tooltip: 'Profile',
+              onPressed: () => context.push('/profile'),
+              icon: const Icon(Icons.person_outline_rounded),
+            ),
+          ],
         ),
         if (featured.isNotEmpty) ...[
           SliverToBoxAdapter(child: _FeaturedHeader(l10n: l10n)),
@@ -89,16 +101,13 @@ class _CatalogView extends StatelessWidget {
               crossAxisSpacing: 14,
               childAspectRatio: 0.5,
             ),
-            delegate: SliverChildBuilderDelegate(
-              (context, index) {
-                final movie = movies[index];
-                return MoviePosterCard(
-                  movie: movie,
-                  onTap: () => context.push('/movie/${movie.id}'),
-                );
-              },
-              childCount: movies.length,
-            ),
+            delegate: SliverChildBuilderDelegate((context, index) {
+              final movie = movies[index];
+              return MoviePosterCard(
+                movie: movie,
+                onTap: () => context.push('/movie/${movie.id}'),
+              );
+            }, childCount: movies.length),
           ),
         ),
       ],
@@ -107,27 +116,17 @@ class _CatalogView extends StatelessWidget {
 }
 
 class _BrandTitle extends StatelessWidget {
-  const _BrandTitle({required this.l10n});
-
-  final AppLocalizations l10n;
+  const _BrandTitle();
 
   @override
   Widget build(BuildContext context) {
-    return ShaderMask(
-      shaderCallback: (bounds) => const LinearGradient(
-        colors: [AppColors.magenta, AppColors.primary, AppColors.gold],
-        begin: Alignment.centerLeft,
-        end: Alignment.centerRight,
-      ).createShader(bounds),
-      child: Text(
-        l10n.appTitle.toUpperCase(),
-        style: const TextStyle(
-          fontSize: 20,
-          fontWeight: FontWeight.w900,
-          letterSpacing: 2,
-          color: Colors.white,
-        ),
-      ),
+    return Row(
+      crossAxisAlignment: .center,
+      children: [
+        Assets.images.konjoLogo.image(width: 40, height: 40),
+        const SizedBox(width: 8),
+        AppLogoText(fontSize: 16),
+      ],
     );
   }
 }
@@ -182,12 +181,11 @@ class _FeaturedCard extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             CachedNetworkImage(
-              imageUrl:
-                  MovieRepository.absoluteMediaUrl(movie.backdropUrl ??
-                      movie.posterUrl),
+              imageUrl: MovieRepository.absoluteMediaUrl(
+                movie.backdropUrl ?? movie.posterUrl,
+              ),
               fit: BoxFit.cover,
-              errorWidget: (_, _, _) =>
-                  Container(color: AppColors.surfaceHigh),
+              errorWidget: (_, _, _) => Container(color: AppColors.surfaceHigh),
             ),
             DecoratedBox(
               decoration: BoxDecoration(
@@ -258,8 +256,11 @@ class _ErrorView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.error_outline_rounded,
-              color: AppColors.red, size: 48),
+          const Icon(
+            Icons.error_outline_rounded,
+            color: AppColors.red,
+            size: 48,
+          ),
           const SizedBox(height: 12),
           Text(l10n.catalogError),
           const SizedBox(height: 16),

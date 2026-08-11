@@ -54,6 +54,29 @@ class AuthRepository {
     return SessionResponse.fromJson(data).user;
   }
 
+  Future<User> updateProfile({required String name}) async {
+    await _dio.post<void>('/api/auth/update-user', data: {'name': name});
+    final session = await getSession();
+    if (session == null) {
+      throw DioException(
+        requestOptions: RequestOptions(path: '/api/auth/get-session'),
+        message: 'Session lost after profile update',
+      );
+    }
+    return session;
+  }
+
+  Future<void> changePassword({
+    required String currentPassword,
+    required String newPassword,
+  }) async {
+    await _dio.post<void>('/api/auth/change-password', data: {
+      'currentPassword': currentPassword,
+      'newPassword': newPassword,
+      'revokeOtherSessions': true,
+    });
+  }
+
   Future<void> signOut() async {
     await _dio.post<void>('/api/auth/sign-out');
     await _tokenStorage.clear();

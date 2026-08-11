@@ -171,4 +171,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchasedBadge => 'Owned';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get profileDisplayName => 'Display name';
+
+  @override
+  String get profileDisplayNameSubtitle => 'Update your display name';
+
+  @override
+  String get profileDisplayNameHint =>
+      'This is how you appear across Konjo Shorts.';
+
+  @override
+  String get profileUpdateButton => 'Update profile';
+
+  @override
+  String get profileUpdated => 'Profile updated';
+
+  @override
+  String get profileUpdateError => 'Could not update your profile.';
+
+  @override
+  String get profileChangePasswordTitle => 'Change password';
+
+  @override
+  String get profileChangePasswordSubtitle => 'Keep your account secure';
+
+  @override
+  String get profileChangePasswordHint =>
+      'You will be signed out on other devices.';
+
+  @override
+  String get profileCurrentPassword => 'Current password';
+
+  @override
+  String get profileNewPassword => 'New password';
+
+  @override
+  String get profileConfirmPassword => 'Confirm new password';
+
+  @override
+  String get profileChangePasswordButton => 'Change password';
+
+  @override
+  String get profilePasswordChanged => 'Password changed';
+
+  @override
+  String get profilePasswordError => 'Could not change your password.';
+
+  @override
+  String get profilePasswordMismatch => 'Passwords do not match';
+
+  @override
+  String get profileWrongPassword => 'Current password is incorrect.';
+
+  @override
+  String get profileSignOut => 'Sign out';
+
+  @override
+  String get profileSigningOut => 'Signing out...';
 }

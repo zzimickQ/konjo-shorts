@@ -393,6 +393,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Owned'**
   String get purchasedBadge;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @profileDisplayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get profileDisplayName;
+
+  /// No description provided for @profileDisplayNameSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update your display name'**
+  String get profileDisplayNameSubtitle;
+
+  /// No description provided for @profileDisplayNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how you appear across Konjo Shorts.'**
+  String get profileDisplayNameHint;
+
+  /// No description provided for @profileUpdateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Update profile'**
+  String get profileUpdateButton;
+
+  /// No description provided for @profileUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile updated'**
+  String get profileUpdated;
+
+  /// No description provided for @profileUpdateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update your profile.'**
+  String get profileUpdateError;
+
+  /// No description provided for @profileChangePasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get profileChangePasswordTitle;
+
+  /// No description provided for @profileChangePasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep your account secure'**
+  String get profileChangePasswordSubtitle;
+
+  /// No description provided for @profileChangePasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You will be signed out on other devices.'**
+  String get profileChangePasswordHint;
+
+  /// No description provided for @profileCurrentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get profileCurrentPassword;
+
+  /// No description provided for @profileNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get profileNewPassword;
+
+  /// No description provided for @profileConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get profileConfirmPassword;
+
+  /// No description provided for @profileChangePasswordButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get profileChangePasswordButton;
+
+  /// No description provided for @profilePasswordChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed'**
+  String get profilePasswordChanged;
+
+  /// No description provided for @profilePasswordError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not change your password.'**
+  String get profilePasswordError;
+
+  /// No description provided for @profilePasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get profilePasswordMismatch;
+
+  /// No description provided for @profileWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password is incorrect.'**
+  String get profileWrongPassword;
+
+  /// No description provided for @profileSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get profileSignOut;
+
+  /// No description provided for @profileSigningOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing out...'**
+  String get profileSigningOut;
 }
 
 class _AppLocalizationsDelegate

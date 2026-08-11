@@ -44,3 +44,8 @@ flutter:
   assets:
     - assets/images/
     - assets/videos/
+
+  fonts:
+    - family: Comfortaa
+      fonts:
+        - asset: assets/fonts/Comfortaa.ttf

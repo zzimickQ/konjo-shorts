@@ -1,11 +1,11 @@
 import 'package:better_native_video_player/better_native_video_player.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:konjo_shorts/core/theme/app_theme.dart';
 
 import '../../data/models/episode.dart';
 import '../../data/models/movie.dart';
 import '../../data/repositories/movie_repository.dart';
+import '../widgets/player_controls_overlay.dart';
 
 class PlayerArgs {
   const PlayerArgs({required this.movie, required this.episode});
@@ -14,7 +14,8 @@ class PlayerArgs {
   final Episode episode;
 }
 
-/// Full-screen native HLS player wrapped in a black cinema frame.
+/// Full-screen native HLS player with fully custom Flutter controls
+/// (native player controls are hidden) wrapped in a black cinema frame.
 class PlayerScreen extends StatefulWidget {
   const PlayerScreen({super.key, required this.args});
 
@@ -40,7 +41,7 @@ class _PlayerScreenState extends State<PlayerScreen> {
     _controller = NativeVideoPlayerController(
       id: args.episode.id.hashCode,
       autoPlay: true,
-      showNativeControls: true,
+      showNativeControls: false,
       mediaInfo: NativeVideoPlayerMediaInfo(
         title: args.episode.title,
         subtitle: '${args.movie.title} — Ep ${args.episode.number}',
@@ -95,7 +96,16 @@ class _PlayerScreenState extends State<PlayerScreen> {
       backgroundColor: Colors.black,
       body: Stack(
         children: [
-          Positioned.fill(child: NativeVideoPlayer(controller: _controller)),
+          Positioned.fill(
+            child: NativeVideoPlayer(
+              controller: _controller,
+              overlayBuilder: (context, controller) => PlayerControlsOverlay(
+                movie: args.movie,
+                episode: args.episode,
+                controller: controller,
+              ),
+            ),
+          ),
           if (_loading)
             const Center(
               child: CircularProgressIndicator(color: AppColors.primary),
@@ -108,67 +118,6 @@ class _PlayerScreenState extends State<PlayerScreen> {
                 size: 48,
               ),
             ),
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withValues(alpha: 0.85),
-                    Colors.transparent,
-                  ],
-                ),
-              ),
-              padding: EdgeInsets.only(
-                top: MediaQuery.of(context).padding.top,
-                left: MediaQuery.of(context).padding.left,
-                bottom: 12,
-              ),
-              child: Row(
-                children: [
-                  IconButton(
-                    onPressed: () => context.pop(),
-                    icon: const Icon(
-                      Icons.arrow_back_rounded,
-                      color: Colors.white,
-                    ),
-                  ),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          args.episode.title,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                            fontSize: 15,
-                          ),
-                        ),
-                        Text(
-                          '${args.movie.title} — ${args.episode.number}',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                            color: AppColors.gold,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                ],
-              ),
-            ),
-          ),
         ],
       ),
     );
